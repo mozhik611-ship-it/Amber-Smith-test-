@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amber Smith</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;600&family=Lora&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#cfd8c0;
+  font-family:"Lora", serif;
+  color:#555;
+}
+
+/* FRAME */
+.frame{padding:30px}
+.page{background:#fff}
+
+/* ================= HEADER ================= */
+header{
+  padding:28px 60px 18px;
+  position:relative; /* 🔥 IMPORTANT FIX */
+}
+
+.header-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.logo h1{
+  font-family:"Playfair Display", serif;
+  font-size:4vmin;
+  color:#8a8f76;
+}
+.logo p{
+  font-style:italic;
+  font-size:1.8vmin;
+  color:#9a9f8a;
+  margin-top:4px;
+}
+
+/* ================= NAV ================= */
+.nav-wrap{text-align:right}
+
+.nav-menu a{
+  text-decoration:none;
+  color:#8a8f76;
+  font-size:1.4vmin;
+  letter-spacing:1px;
+  margin-left:28px;
+}
+
+.nav-underline{
+  height:1px;
+  background:#cfd3b8;
+  margin:10px 0 12px;
+}
+
+.social a{
+  color:#cfd3b8;
+  margin-left:14px;
+  font-size:1.8vmin;
+}
+
+/* ================= HAMBURGER ================= */
+#menu-toggle{display:none}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  position:absolute;   /* 🔥 FIX */
+  top:28px;
+  right:30px;
+  z-index:1000;
+}
+
+.hamburger span{
+  width:26px;
+  height:3px;
+  background:#47553c;
+}
+
+/* ================= MOBILE MENU ================= */
+@media(max-width:900px){
+
+  .hamburger{display:flex}
+
+  .nav-wrap{
+    position:fixed;
+    top:0;
+    right:-260px;
+    width:220px;
+    height:100vh;
+    background:#fff;
+    padding:80px 30px;
+    transition:.35s ease;
+    box-shadow:-4px 0 18px rgba(0,0,0,.15);
+    z-index:999;
+    text-align:left;
+  }
+
+  #menu-toggle:checked ~ .nav-wrap{
+    right:0;
+  }
+
+  .nav-menu a{
+    display:block;
+    margin:0 0 18px;
+    font-size:16px;
+  }
+
+  .nav-underline,
+  .social{
+    display:none;
+  }
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:400px;
+  background:url("https://images.giftpro.co.uk/category-image/2800/9517de36-7dc9-47a8-9d50-96d6f89d1fad.png")
+  center/cover no-repeat;
+}
+
+/* ================= INTRO ================= */
+.intro{
+  position:relative;
+  max-width:880px;
+  margin:-150px auto 60px;
+  background:#f7f4e8;
+  padding:60px 120px;
+  text-align:center;
+  overflow:hidden;
+}
+/* FRAME LINES */
+.line{position:absolute;background:#ded9c2}
+
+/* horizontal */
+.line.top{top:26px;left:1px;right:1px;height:2px}
+.line.bottom{bottom:26px;left:1px;right:1px;height:2px}
+
+/* vertical */
+.line.left-top{left:26px;top:1px;width:2px;height:calc(100% - 1px)}
+.line.right-top{right:26px;top:1px;width:2px;height:calc(100% - 1px)}
+
+
+/* INTRO TEXT */
+.intro h2{
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:4vmin;
+  color:#7b846a;
+  margin-bottom:18px;
+}
+
+.intro p{
+  font-size:2vmin;
+  line-height:1.8;
+  color:#6f6f5e;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:24px;
+  background:#e7c29c;
+  color:#fff;
+  padding:12px 36px;
+  font-size:1.6vmin;
+  text-decoration:none;
+}
+
+/* ================= CATEGORIES ================= */
+.categories{
+  display:flex;
+  justify-content:center;
+  gap:26px;
+  padding:50px 60px;
+}
+
+.cat-card{
+  position:relative;
+  width:260px;
+  height:160px;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* IMAGE + BLUR (70%) */
+.cat-card::before{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  background-size:cover;
+  background-position:center;
+  filter:blur(1px);
+  transform:scale(1.08);
+  z-index:0;
+}
+
+/* GREEN OVERLAY */
+.cat-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(120,135,110,0.55);
+  z-index:1;
+}
+
+/* FRAME */
+.cat-card .line{
+  position:absolute;
+  background:#ded9c2;
+  z-index:2;
+}
+.cat-card .line.top{top:12px;left:1px;right:1px;height:2px}
+.cat-card .line.bottom{bottom:12px;left:1px;right:1px;height:2px}
+.cat-card .line.left-top{
+  left:12px;top:1px;width:2px;height:calc(100% - 1px)
+}
+.cat-card .line.right-top{
+  right:12px;top:1px;width:2px;height:calc(100% - 1px)
+}
+
+/* TEXT */
+.cat-text{
+  position:relative;
+  z-index:3;
+  color:#fff;
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:3vmin;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.cat-text::after{
+  content:"";
+  width:34px;
+  height:2px;
+  background:#fff;
+  margin-top:6px;
+}
+/* IMAGES */
+.travel::before{
+  background-image:url("https://ocdn.eu/pulscms-transforms/1/DB2k9kuTURBXy8zODU2NDY0Mi1jMjc1LTRlNmItOGRiYi00YWE0OGNhZTdkZjIuanBlZ5KVAs0EsADCw5UCAM0C7sLD3gADoTAFoTEBoTPD");
+}
+.lifestyle::before{
+  background-image:url("https://i.pinimg.com/736x/89/6b/2d/896b2de609c46bff41063890145f8886.jpg");
+}
+.home::before{
+  background-image:url("https://i.pinimg.com/originals/f0/04/0d/f0040d617ebab84976f359591572778e.jpg");
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  header{padding:20px}
+  .header-row{flex-direction:column}
+  .hero{height:260px}
+  .intro{padding:60px 30px}
+  .categories{flex-direction:column}
+  .cat-card{width:100%;height:180px}
+}
+
+/* ================= SUBSCRIBE ================= */
+.subscribe{
+  background:#efd2ad;
+  padding:60px 40px;
+  text-align:center;
+}
+.subscribe h3{
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:3.5vmin;
+  color:#7b846a;
+}
+.subscribe p{
+  font-size:1.8vmin;
+  margin:10px 0 26px;
+}
+.subscribe-form{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.subscribe-form input{
+  padding:12px 14px;
+  border:none;
+  width:220px;
+}
+.subscribe-form button{
+  padding:12px 26px;
+  border:none;
+  background:#9aa294;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:600px){
+  header{padding:20px}
+  .header-row{flex-direction:column;gap:14px}
+  .nav-wrap{text-align:left}
+  .hero{height:260px}
+  .intro{margin:-40px auto 40px;padding:60px 30px}
+  .categories{flex-direction:column}
+  .cat-card{width:100%;height:180px}
+}
+
+/* ================= POSTS ================= */
+.posts{
+  background:#fff;
+  padding:70px 25px;
+}
+
+.post{
+  max-width:1100px;
+  margin:0 auto 120px;
+  position:relative;
+  display:flex;
+  justify-content:flex-start; /* image left by default */
+}
+
+/* IMAGE */
+.post img{
+  width:85%;
+  height:600px;
+  object-fit:cover;
+  display:block;
+}
+
+/* TEXT BOX – 25% INSIDE IMAGE */
+.post-text{
+  position:absolute;
+  top:50%;
+  right:0;                     /* 🔥 image-oda right side */
+  transform:translateY(-50%);
+  width:40%;                   /* 🔥 25% image area */
+  background:#f7f4e8;
+  padding:40px 40px;
+}
+
+/* REVERSE POST
+   image RIGHT
+   text LEFT */
+.post.reverse{
+  justify-content:flex-end;
+}
+
+.post.reverse .post-text{
+  left:0;
+  right:auto;
+}
+
+/* META */
+.post-text span{
+  font-size:12px;
+  letter-spacing:1px;
+  color:#9aa08a;
+}
+
+/* HEADING */
+.post-text h4{
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:38px;
+  color:#525b3a;
+  margin:10px 0 18px;
+}
+
+.post-text h4::after{
+  content:"";
+  display:block;
+  width:42px;
+  height:4px;
+  background:#c6cbb5;
+  margin-top:8px;
+}
+
+/* PARAGRAPH */
+.post-text p{
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+/* BUTTON */
+.btn-main{
+  display:inline-block;
+  background:#9aa294;
+  color:#fff;
+  padding:10px 24px;
+  font-size:13px;
+  letter-spacing:1px;
+  text-decoration:none;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .post{
+    display:block;
+  }
+
+  .post img{
+    height:280px;
+  }
+
+  .post-text{
+    position:relative;
+    width:90%;
+    top:auto;
+    left:auto;
+    right:auto;
+    transform:none;
+    margin:-60px auto 0;
+  }
+
+  .post-text h4{font-size:22px}
+  .post-text p{font-size:14px}
+  .btn-main{font-size:12px}
+}
+
+/* ================= POPULAR POSTS ================= */
+
+/* OUTER WHITE AREA */
+.popular-wrapper{
+  background:#fff;
+  padding:20px 10px;
+}
+
+/* GREEN CENTER BOX */
+.popular-inner{
+  max-width:1000px;
+  margin:0 auto;
+  background:#8f957b;
+  padding:40px 50px;
+  text-align:center;
+}
+
+/* TITLE */
+.popular-inner h3{
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:3.5vmin;
+  color:#f7f4e8;
+  margin-bottom:20px;
+}
+
+/* CARD ROW */
+.popular-cards{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+}
+
+/* EACH CARD */
+.popular-card{
+  position:relative;
+  width:420px;
+  height:270px;
+  overflow:hidden;
+}
+
+/* IMAGE */
+.popular-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* IMAGE FRAME LINES */
+.popular-card .line{
+  position:absolute;
+  background:#ded9c2;
+  z-index:2;
+}
+
+/* TOP & BOTTOM */
+.popular-card .line.top{
+  top:12px;
+  left:0px;
+  right:0px;
+  height:2px;
+}
+.popular-card .line.bottom{
+  bottom:12px;
+  left:0px;
+  right:0px;
+  height:2px;
+}
+
+/* LEFT & RIGHT */
+.popular-card .line.left{
+  left:12px;
+  top:0px;
+  bottom:0px;
+  width:2px;
+}
+.popular-card .line.right{
+  right:12px;
+  top:0px;
+  bottom:0px;
+  width:2px;
+}
+
+/* WHITE TEXT BOX */
+.popular-box{
+  position:absolute;
+  left:50%;
+  bottom:0px;
+  transform:translateX(-50%);
+  background:#f7f4e8;
+  padding:18px 26px;
+  text-align:center;
+  width:70%;
+  z-index:3;
+}
+
+.popular-box p{
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:2vmin;
+  color:#525b3a;
+  margin-bottom:8px;
+}
+
+.popular-box a{
+  display:inline-block;
+  font-size:1.3vmin;
+  padding:6px 16px;
+  background:#9aa294;
+  color:#fff;
+  text-decoration:none;
+  letter-spacing:1px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .popular-cards{
+    flex-direction:column;
+    align-items:center;
+  }
+  .popular-card{
+    width:100%;
+    max-width:340px;
+  }
+  .popular-box p{font-size:16px}
+  .popular-box a{font-size:12px}
+}
+
+/* ================= GET THE LATEST ================= */
+.get-latest{
+  background:#efd2ad;          /* peach background */
+  padding:60px 40px;
+  text-align:center;
+}
+
+.get-latest h3{
+  font-family:"Playfair Display", serif;
+  font-style:italic;
+  font-size:3.8vmin;
+  color:#fff;
+  margin-bottom:28px;
+}
+
+/* FORM */
+.latest-form{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:32px;
+}
+
+.latest-form input{
+  padding:12px 14px;
+  border:none;
+  width:220px;
+  font-size:1.4vmin;
+  outline:none;
+}
+
+.latest-form button{
+  padding:12px 26px;
+  border:none;
+  background:#b7c3a3;
+  color:#fff;
+  font-size:1.4vmin;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+/* SOCIAL ICONS */
+.latest-social{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+.latest-social a{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#8f957b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:14px;
+  text-decoration:none;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .get-latest h3{font-size:26px}
+
+  .latest-form input,
+  .latest-form button{
+    width:100%;
+    font-size:14px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+<div class="page">
+
+<header>
+  <div class="header-row">
+    <div class="logo">
+      <h1>Amber Smith</h1>
+      <p>Beauty · Travel · Lifestyle</p>
+    </div>
+
+    <!-- HAMBURGER -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+
+    <div class="nav-wrap">
+      <nav class="nav-menu">
+        <a href="#">HOME</a>
+        <a href="#">ABOUT ME</a>
+        <a href="#">SHOP MY INSTA</a>
+        <a href="#">CONTACT</a>
+      </nav>
+      <div class="nav-underline"></div>
+      <div class="social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero"></div>
+
+<div class="intro">
+  <span class="line top"></span>
+  <span class="line bottom"></span>
+  <span class="line left-top"></span>
+  <span class="line right-top"></span>
+  <h2>Introduction Goes Here</h2>
+  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit,
+    sed diam nonummy nibh euismod tincidunt ut laoreet dolore
+    magna aliquam erat volutpat. Ut wisi enim ad minim veniam,
+    quis nostrud.</p>
+  <a href="#" class="btn">READ MORE</a>
+</div>
+
+<section class="categories">
+  <div class="cat-card travel">
+    <span class="line top"></span><span class="line bottom"></span>
+    <span class="line left-top"></span><span class="line right-top"></span>
+    <span class="cat-text">Travel</span>
+  </div>
+  <div class="cat-card lifestyle">
+    <span class="line top"></span><span class="line bottom"></span>
+    <span class="line left-top"></span><span class="line right-top"></span>
+    <span class="cat-text">Lifestyle</span>
+  </div>
+  <div class="cat-card home">
+    <span class="line top"></span><span class="line bottom"></span>
+    <span class="line left-top"></span><span class="line right-top"></span>
+    <span class="cat-text">Home</span>
+  </div>
+</section>
+
+<section class="subscribe">
+  <h3>Download My Monthly Planner</h3>
+  <p>Sign up to receive this printable for free</p>
+  <form class="subscribe-form">
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <button>SUBSCRIBE</button>
+  </form>
+</section>
+
+<section class="posts">
+
+  <!-- POST 1 -->
+  <div class="post">
+    <img src="https://img.freepik.com/free-photo/room-decor-with-potted-plants-candles-wooden-table_23-2149427994.jpg?w=360">
+    <div class="post-text">
+      <span>MONTH · DAY · YEAR</span>
+      <h4>Lorem ipsum dolor sit amet</h4>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
+      <a href="#" class="btn-main">READ MORE</a>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="post reverse">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMoTZOEGZJ-psTtQwwY7bU9GQxhKdFw1rzPk5dmmq95TNX4aQj">
+    <div class="post-text">
+      <span>MONTH · DAY · YEAR</span>
+      <h4>Lorem ipsum dolor sit amet</h4>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
+      <a href="#" class="btn-main">READ MORE</a>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="post">
+    <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSrD6kPqYkI5ZEXsK__K5_uRQxJn5v6dsVGjj75eG0VSA7hd8ep">
+    <div class="post-text">
+      <span>MONTH · DAY · YEAR</span>
+      <h4>Lorem ipsum dolor sit amet</h4>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
+      <a href="#" class="btn-main">READ MORE</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= POPULAR POSTS ================= -->
+<section class="popular-wrapper">
+
+  <div class="popular-inner">
+    <h3>Popular Posts</h3>
+
+    <div class="popular-cards">
+
+      <!-- CARD 1 -->
+      <div class="popular-card">
+        <img src="https://gartencenter-rostock.de/media/pages/blog/grasergarten-so-fuhlen-sie-sich-wohl/16d52bd753-1715596133/blog-gras-1200x630-crop.jpg" alt="">
+
+        <!-- IMAGE FRAME LINES -->
+        <span class="line top"></span>
+        <span class="line bottom"></span>
+        <span class="line left"></span>
+        <span class="line right"></span>
+
+        <div class="popular-box">
+          <p>Lorem ipsum dolor</p>
+          <a href="#">READ MORE</a>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="popular-card">
+        <img src="https://substackcdn.com/image/fetch/$s_!2nU_!,w_520,h_272,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https://substack-post-media.s3.amazonaws.com/public/images/9bcd986e-c285-452a-bd2e-4be1c02e3859_563x375.jpeg" alt="">
+
+        <!-- IMAGE FRAME LINES -->
+        <span class="line top"></span>
+        <span class="line bottom"></span>
+        <span class="line left"></span>
+        <span class="line right"></span>
+
+        <div class="popular-box">
+          <p>Lorem ipsum dolor</p>
+          <a href="#">READ MORE</a>
+        </div>
+      </div>
+</section>
+
+<!-- ================= GET THE LATEST ================= -->
+<section class="get-latest">
+
+  <h3>Get The Latest</h3>
+
+  <form class="latest-form">
+    <input type="text" placeholder="FULL NAME">
+    <input type="email" placeholder="EMAIL ADDRESS">
+    <button type="submit">SUBSCRIBE</button>
+  </form>
+
+  <div class="latest-social">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+  </div>
+
+</section>
+
+</div>
+</div>
+
+</body>
+</html>
